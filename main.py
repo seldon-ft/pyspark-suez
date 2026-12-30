@@ -1,9 +1,10 @@
-def jack():
-    print('Hello there')
+from pyspark.sql import SparkSession
 
-jack()
+spark = (
+    SparkSession.builder
+    .appName("Suez")
+    .master("local[*]")
+    .getOrCreate()
+)
 
-def james():
-    print('james')
-
-james()
+df_suez = spark.createDataFrame()
